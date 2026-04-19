@@ -1,0 +1,41 @@
+# Baseline Configuration for Parameter Golf
+# Target: 1.2244 BPB (reproduce signalrush #1)
+
+model:
+  num_layers: 10
+  hidden_dim: 512
+  num_heads: 8
+  vocab_size: 50257  # GPT-2 tokenizer
+  max_seq_len: 1024
+
+quantization:
+  method: "int6"  # Baseline uses 6-bit quantization
+  qat: true
+  qat_fraction: 0.15  # QAT@0.15
+
+optimization:
+  optimizer: "adamw"
+  lr: 0.001
+  weight_decay: 0.04
+  beta1: 0.9
+  beta2: 0.95
+
+training:
+  batch_size: 32
+  gradient_accumulation: 4
+  max_steps: 10000
+  eval_every: 500
+  save_every: 1000
+
+compression:
+  method: "zstd"
+  level: 22  # zstd-22
+
+dataset:
+  name: "wikitext"
+  split: "wikitext-2-raw"
+  vocab_size: 50257
+
+evaluation:
+  metrics: ["bpb", "perplexity"]
+  eval_dataset: "wikitext-2-raw"

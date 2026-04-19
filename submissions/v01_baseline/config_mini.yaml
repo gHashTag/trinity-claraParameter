@@ -1,0 +1,29 @@
+# Mini Baseline Configuration for Parameter Golf
+# Target: <1.2244 BPB (fit within 16MB)
+
+model:
+  num_layers: 6
+  hidden_dim: 384
+  num_heads: 8
+  vocab_size: 50257
+
+quantization:
+  method: "int6"
+  qat: true
+  qat_fraction: 0.15
+
+optimization:
+  optimizer: "adamw"
+  lr: 0.001
+  weight_decay: 0.04
+
+training:
+  batch_size: 32
+  max_steps: 10000
+  eval_every: 500
+
+# Expected size calculation:
+# Params = vocab_size * hidden_dim + 2 * num_layers * hidden_dim^2
+# Params = 50257 * 384 + 2 * 6 * 384^2 = ~15M params
+# Int6 size = 15M * 6 bits = 9MB (compressed with zstd-22)
+# Within 16MB limit with room for other overhead
