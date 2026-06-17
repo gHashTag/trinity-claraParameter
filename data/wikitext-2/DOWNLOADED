@@ -1,0 +1,15 @@
+# Wikitext-2 dataset download progress
+
+## Status
+
+| File | Size | Date |
+|------|-----|------|
+| wikitext-2-raw.tar.xz | ~500 MB | Pending |
+
+## Next Steps
+
+1. Extract wikitext-2-raw.tar.xz
+2. Build vocab.txt
+3. Split into train/val/test
+4. Create real dataloader
+5. Train baseline model

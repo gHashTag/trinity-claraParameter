@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><BucketName>research.wikitext</BucketName><RequestId>23A1NNR07RP49PF7</RequestId><HostId>MUz2hKXgnlSJC2QG1lKu/2P5nIeLwHO5pnuqrHf1XheySH4eBucCH3gO2u5TVaYpKu08Eb/0duoD/nV4ztXdMG92RDD66xwe</HostId></Error>
